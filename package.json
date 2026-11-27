@@ -1,0 +1,15 @@
+{
+  "name": "weathercloud-vn",
+  "version": "1.0.0",
+  "description": "Ung dung du bao thoi tiet serverless - bai tap lon Dien toan dam may",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "node local/server.mjs",
+    "demo": "node local/server.mjs --fixture"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
