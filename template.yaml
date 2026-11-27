@@ -1,0 +1,66 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WeatherCloud VN - ung dung du bao thoi tiet serverless
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Description: Dia chi trang web duoc phep goi API (URL cua S3 hoac CloudFront)
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 10
+    MemorySize: 256
+
+Resources:
+  WeatherApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods:
+          - GET
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 5
+
+  CacheTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  WeatherFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.handler
+      CodeUri: src/
+      Environment:
+        Variables:
+          CACHE_TABLE: !Ref CacheTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CacheTable
+      Events:
+        GetWeather:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WeatherApi
+            Path: /weather
+            Method: get
+
+Outputs:
+  ApiUrl:
+    Description: Dia chi API (dan vao web/config.js)
+    Value: !Sub >-
+      https://${WeatherApi}.execute-api.${AWS::Region}.amazonaws.com/weather
