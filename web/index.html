@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeatherCloud VN</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>WeatherCloud VN</h1>
+      <p class="sub">Dự báo thời tiết trên đám mây, chú trọng lượng mây</p>
+      <label>Thành phố
+        <select id="city">
+          <option value="hanoi">Hà Nội</option>
+          <option value="hcm">TP. Hồ Chí Minh</option>
+          <option value="danang">Đà Nẵng</option>
+          <option value="hue">Huế</option>
+          <option value="haiphong">Hải Phòng</option>
+          <option value="cantho">Cần Thơ</option>
+        </select>
+      </label>
+    </header>
+
+    <p id="status" role="status">Đang tải…</p>
+
+    <div id="content" hidden>
+      <section class="card now">
+        <div>
+          <h2 id="city-name"></h2>
+          <p class="temp" id="temp"></p>
+          <p id="summary"></p>
+        </div>
+        <dl>
+          <dt>Lượng mây</dt>
+          <dd>
+            <span id="cloud-level"></span>
+            <span class="meter"><span id="cloud-fill"></span></span>
+          </dd>
+          <dt>Độ ẩm</dt><dd id="humidity"></dd>
+          <dt>Gió</dt><dd id="wind"></dd>
+          <dt>Lượng mưa</dt><dd id="rain-now"></dd>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>24 giờ tới</h2>
+        <p class="legend">
+          Cột xanh: tỷ lệ mây che phủ. Hai số dưới cột: mây % và xác suất mưa %.
+        </p>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="card">
+        <h2>7 ngày tới</h2>
+        <table>
+          <thead>
+            <tr><th>Ngày</th><th>Thời tiết</th><th>Nhiệt độ</th><th>Mưa</th></tr>
+          </thead>
+          <tbody id="daily"></tbody>
+        </table>
+      </section>
+
+      <p class="foot">
+        <span id="source"></span><br>
+        <span id="updated"></span> · <span id="cache"></span><br>
+        Chỉ mang tính tham khảo, không thay thế bản tin chính thức của cơ quan
+        khí tượng thủy văn.
+      </p>
+    </div>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
